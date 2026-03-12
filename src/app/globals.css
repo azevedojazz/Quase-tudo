@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --color-cream: #f7f1e5;
+  --color-paper: #fffdf8;
+  --color-surface: #ffffff;
+  --color-navbar: rgba(255, 250, 243, 0.92);
+  --color-soft: #f6ebe2;
+  --color-line: #e8d7c8;
+  --color-ink: #13243b;
+  --color-ink-strong: #091626;
+  --color-muted: #6c747e;
+  --color-accent: #ec5e2a;
+  --color-accent-strong: #c74b1d;
+  --shadow-shell: 0 30px 100px rgba(7, 30, 54, 0.12);
+}
+
+.dark {
+  --color-cream: #090e17;
+  --color-paper: #0b1120;
+  --color-surface: #111a2e;
+  --color-navbar: rgba(11, 17, 32, 0.92);
+  --color-soft: #141f36;
+  --color-line: #1e2b3e;
+  --color-ink: #f8fafc;
+  --color-ink-strong: #ffffff;
+  --color-muted: #94a3b8;
+  --color-accent: #f07040;
+  --color-accent-strong: #fc8455;
+  --shadow-shell: 0 30px 100px rgba(0, 0, 0, 0.4);
+}
+
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-surface: var(--color-surface);
+  --color-navbar: var(--color-navbar);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(
+      circle at top left,
+      rgba(236, 94, 42, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(236, 94, 42, 0.05),
+      transparent 26%
+    );
+  color: var(--color-ink);
+  font-family: var(--font-body), sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+code {
+  border-radius: 0.5rem;
+  background: rgba(19, 36, 59, 0.08);
+  padding: 0.1rem 0.4rem;
+  font-size: 0.92em;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+.page-shell {
+  position: relative;
+}
+
+.page-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--color-ink) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-ink) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.03;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 88%);
+}
